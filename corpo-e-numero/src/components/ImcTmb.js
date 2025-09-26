@@ -7,6 +7,13 @@ export default class ImcTmb {
         this.qtdAtivFisica = Number(qtdAtivFisica);
     }
 
+    info() {
+        return {
+            peso: this.peso,
+            treino: this.qtdAtivFisica,
+        }
+    }
+
     calImc() {
         if (!this.peso || !this.altura) return null;
         const alt = this.altura / 100;

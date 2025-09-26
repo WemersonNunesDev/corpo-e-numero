@@ -11,6 +11,7 @@ export default function FormCal() {
     const [result, setResult] = useState(null);
     const [taxaMb, setTaxaMb] = useState(null);
     const [relatorio, setRelatorio] = useState(null);
+    const [info, setInfo] = useState('')
 
     const handleSubmit = e => {
         e.preventDefault();
@@ -20,6 +21,7 @@ export default function FormCal() {
             setResult(cal.msgImc());
             setTaxaMb(cal.calTmb());
             setRelatorio(cal.relatorio());
+            setInfo(cal.info());
 
             setGenero('');
             setIdade('');
@@ -109,14 +111,32 @@ export default function FormCal() {
             {result && (
                 <section className="border-t border-gray-400 mt-8">
                     <h3 className="font-bold text-xl my-8">Resultado</h3>
-                    <p className="px-2 py-1 border border-violet-500 bg-violet-200 text-violet-950 font-medium capitalize">{result}</p>
+                    <p className="px-2 py-1 border border-violet-500 bg-violet-200 text-violet-950 font-medium capitalize rounded">{result}</p>
 
-                    <div className="mt-4 border border-violet-500 p-4">
+                    <div className="mt-4 border border-sky-500 p-4 rounded">
+                        <h3 className="text-xl font-bold text-sky-500 uppercase mb-4">Sua taxa metábolica basal</h3>
+                        <div className="flex items-center justify-around">
+                            <span className="text-3xl font-bold">{taxaMb} kcal</span>
+                            <p>{info.peso} kg atualmente</p>
+                            <p>{info.treino} vezes por semana</p>
+                        </div>
+                    </div>
+
+                    <div className="mt-4 border border-violet-500 p-4 rounded">
                         <h3 className="text-xl font-bold text-violet-500 uppercase mb-4">Se busca emagrecer!</h3>
                         <p>Seu consumo de calorias é de <span className="text-xl font-bold">{taxaMb}</span> kcal. Para um deficit é recomendado entre 300 à 500 cal.</p>
                         <p >Se buscar perder peso então saiba que seu peso normal na tabela IMC seria de {relatorio.difere}. Você precisa perder <strong>{relatorio.res}</strong>.</p>
                     </div>
 
+                    <div className="mt-4 border border-orange-500 p-4 rounded">
+                        <h3 className="text-xl font-bold text-orange-500 uppercase mb-4">Se busca manutenção!</h3>
+                        <p>Seu consumo de calorias é de <span className="text-xl font-bold">{taxaMb}</span> kcal. Para um superávit calorico é recomendado entre 300 à 500 cal. Trace uma meta de peso e consulte um profissioanl da nutrição.</p>
+                    </div>
+
+                    <div className="mt-4 border border-green-500 p-4 rounded">
+                        <h3 className="text-xl font-bold text-green-500 uppercase mb-4">Se busca hipetrofiar!</h3>
+                        <p>Seu consumo de calorias é de <span className="text-xl font-bold">{taxaMb}</span> kcal. Para um superávit calorico é recomendado entre 300 à 500 cal. Trace uma meta de peso e consulte um profissioanl da nutrição.</p>
+                    </div>
 
                 </section>
             )}
